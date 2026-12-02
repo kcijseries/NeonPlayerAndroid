@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="shuffle_all" android:enabled="true" android:icon="@drawable/ic_shortcut_shuffle"
+        android:shortcutShortLabel="@string/shortcut_shuffle_all" android:shortcutLongLabel="@string/shortcut_shuffle_all">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.neonplayer"
+            android:targetClass="app.neonplayer.ShortcutActivity">
+            <extra android:name="do" android:value="app.neonplayer.action.SHUFFLE_ALL" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="shuffle_favs" android:enabled="true" android:icon="@drawable/ic_shortcut_favorites"
+        android:shortcutShortLabel="@string/shortcut_shuffle_favs" android:shortcutLongLabel="@string/shortcut_shuffle_favs">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.neonplayer"
+            android:targetClass="app.neonplayer.ShortcutActivity">
+            <extra android:name="do" android:value="app.neonplayer.action.SHUFFLE_FAVORITES" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="resume" android:enabled="true" android:icon="@drawable/ic_shortcut_resume"
+        android:shortcutShortLabel="@string/shortcut_resume" android:shortcutLongLabel="@string/shortcut_resume">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.neonplayer"
+            android:targetClass="app.neonplayer.ShortcutActivity">
+            <extra android:name="do" android:value="app.neonplayer.action.RESUME" />
+        </intent>
+    </shortcut>
+</shortcuts>
