@@ -156,7 +156,7 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     // --- navigation ---
-    fun setMode(m: Mode) {
+    fun navigateToMode(m: Mode) {
         mode = m
         folderStack.clear()
         openTile = null
@@ -172,11 +172,11 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
 
     val canGoBack: Boolean get() = query.isNotEmpty() || openTile != null || folderStack.isNotEmpty()
 
-    fun setListMode(v: Boolean) { listMode = v; prefs.listMode = v }
+    fun updateListMode(v: Boolean) { listMode = v; prefs.listMode = v }
     fun setScale(v: Int) { uiScale = v; prefs.uiScale = v }
     fun setResumeOn(v: Boolean) { resume = v; prefs.resume = v }
     fun setCrossfade(sec: Int) { crossfadeSec = sec; prefs.crossfadeSec = sec }
-    fun setRgMode(m: Int) { rgMode = m; prefs.rgMode = m; ReplayGain.reapply() }
+    fun updateReplayGainMode(m: Int) { rgMode = m; prefs.rgMode = m; ReplayGain.reapply() }
     fun setLyricsTree(uri: Uri?) {
         if (uri != null) {
             try {

@@ -117,7 +117,7 @@ fun SettingsDialog(vm: AppViewModel, onDismiss: () -> Unit, onRescan: () -> Unit
         "rg" -> {
             val names = listOf(stringResource(R.string.off), stringResource(R.string.rg_track), stringResource(R.string.rg_album))
             ChoiceDialog(stringResource(R.string.replaygain), names, vm.rgMode,
-                { vm.setRgMode(it); sub = "" }, { sub = "" })
+                { vm.updateReplayGainMode(it); sub = "" }, { sub = "" })
             return
         }
     }

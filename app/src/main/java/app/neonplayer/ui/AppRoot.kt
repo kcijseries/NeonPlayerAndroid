@@ -233,7 +233,7 @@ private fun ViewToggle(vm: AppViewModel) {
         for (list in listOf(false, true)) {
             val sel = vm.listMode == list
             Box(
-                Modifier.size(40.dp).clickable { vm.setListMode(list) }
+                Modifier.size(40.dp).clickable { vm.updateListMode(list) }
                     .background(if (sel) Color(0x3300E5FF) else Color.Transparent),
                 contentAlignment = Alignment.Center,
             ) { Text(if (list) "☰" else "▦", color = if (sel) Cyan else Violet, fontSize = 20.sp) }
@@ -249,7 +249,7 @@ private fun Sidebar(vm: AppViewModel, dockPossible: Boolean, dockOpen: Boolean, 
         Logo(22)
         Spacer(Modifier.height(16.dp))
         Mode.values().forEach { m ->
-            NavRow(glyphOf(m), modeLabel(m), vm.mode == m && vm.query.isBlank()) { vm.setMode(m) }
+            NavRow(glyphOf(m), modeLabel(m), vm.mode == m && vm.query.isBlank()) { vm.navigateToMode(m) }
         }
         Spacer(Modifier.height(8.dp))
         NavRow("♫", stringResource(R.string.now_playing), vm.isPlaying, enabled = vm.nowTrack != null) {
@@ -282,7 +282,7 @@ private fun NavBar(vm: AppViewModel) {
         Mode.values().forEach { m ->
             val sel = vm.mode == m && vm.query.isBlank()
             Column(
-                Modifier.width(78.dp).clickable { vm.setMode(m) }.padding(vertical = 8.dp),
+                Modifier.width(78.dp).clickable { vm.navigateToMode(m) }.padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(glyphOf(m), color = if (sel) Pink else Violet, fontSize = 18.sp)

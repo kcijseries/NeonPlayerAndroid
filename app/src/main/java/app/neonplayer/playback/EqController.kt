@@ -65,7 +65,7 @@ object EqController {
         }
     }
 
-    fun setEnabled(on: Boolean) {
+    fun updateEnabled(on: Boolean) {
         enabled = on
         try { eq?.enabled = on } catch (_: Exception) {}
         prefs?.eqEnabled = on
@@ -85,7 +85,7 @@ object EqController {
             e.usePreset(index.toShort())
             for (b in levels.indices) levels[b] = e.getBandLevel(b.toShort()).toInt()
             prefs?.eqLevels = levels.toList()
-            setEnabled(true)
+            updateEnabled(true)
         } catch (_: Exception) {}
     }
 

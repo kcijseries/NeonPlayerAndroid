@@ -46,7 +46,7 @@ fun EqualizerDialog(onDismiss: () -> Unit) {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.eq_enabled), Modifier.weight(1f))
-                        Switch(checked = EqController.enabled, onCheckedChange = { EqController.setEnabled(it) })
+                        Switch(checked = EqController.enabled, onCheckedChange = { EqController.updateEnabled(it) })
                     }
                     Row {
                         TextButton(onClick = { showPresets = true }) { Text(stringResource(R.string.eq_presets)) }
