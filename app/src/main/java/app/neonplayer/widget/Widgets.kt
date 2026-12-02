@@ -86,7 +86,7 @@ private fun NowPlayingBody(ctx: Context, title: String, artist: String, playing:
     val art = if (big) 96.dp else 44.dp
     Row(
         GlanceModifier.fillMaxSize().background(ImageProvider(R.drawable.widget_bg)).padding(8.dp)
-            .clickable(actionStartActivity<MainActivity>(Intent(ctx, MainActivity::class.java))),
+            .clickable(actionStartActivity(Intent(ctx, MainActivity::class.java))),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
