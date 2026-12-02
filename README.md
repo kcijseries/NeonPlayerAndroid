@@ -10,6 +10,8 @@ This is the Android edition of the NeonPlayer project. It is a native Android im
 
 <sub>Android 13+ · Kotlin · Jetpack Compose · AndroidX Media3 · APK</sub>
 
+<img width="569" height="909" alt="neonapk" src="https://github.com/user-attachments/assets/eb051aaf-eb48-46f0-b7d4-ea0b5eecc51b" a href="https://youtube.com/shorts/BAyd_hUFUiw" />
+
 ---
 
 ## ☕ Support NeonPlayer
